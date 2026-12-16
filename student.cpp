@@ -1,8 +1,18 @@
 #include "Student.h"
-Student:Student(char* name) {
-  name = "Bob";
+#include <cstring>
+Student::Student() {
+  strcpy(name, "Bob");
 }
 
 void Student::addName(char* newname) {
-  name = newname;
+  strcpy(name, newname);
 }
+
+Student::~Student() {
+  delete name;
+}
+
+char* Student::getName() {
+  return name;
+}
+

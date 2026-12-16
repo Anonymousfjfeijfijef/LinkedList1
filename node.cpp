@@ -1,19 +1,15 @@
 #include "Node.h"
-Node::Node(Student* student) {
+Node::Node(Student* newStudent) {
   next = NULL;
-  student = new Student();
-}
-
-node::~Node() {
-  delete &student;
-  next = NULL;
-}
-
-void Node::setStudent(Student* newStudent) {
   student = newStudent;
 }
 
-int Node::getStudent() {
+Node::~Node() {
+  delete student;
+  next = NULL;
+}
+
+Student* Node::getStudent() {
   return student;
 }
 
@@ -24,3 +20,4 @@ void Node::setNext(Node* newnext) {
 Node* Node::getNext() {
   return next;
 }
+
